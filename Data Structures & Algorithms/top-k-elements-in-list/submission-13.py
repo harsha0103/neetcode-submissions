@@ -1,0 +1,19 @@
+from collections import defaultdict
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        d=defaultdict(int)
+        mx=0
+        for i in nums:
+            d[i]+=1        
+        res_d=defaultdict(int)
+        for key,value in d.items():
+            res_d[value]=key
+        
+
+        res=[]
+
+        for j in range(len(nums),-1,-1):
+            if j in res_d and k>0:
+                k-=1
+                res.append(res_d[j])
+        return res
